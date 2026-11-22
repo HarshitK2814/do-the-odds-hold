@@ -58,3 +58,10 @@ Output of scripts/build_panel.py (counts only; no outcome statistics computed). 
 - PREREG_HASH: `ca33eaade2ae` (commit `a5d8282`, message "prereg: freeze")
 - Splits (close date, UTC, 7d markets): development 2021-07-12 to 2025-09-21; validation 2025-09-22 to 2025-11-09; test 2025-11-10 to 2026-01-15; recent 2026-01-16 to 2026-11-22; forward from 2026-11-23.
 - Market counts: dev 9793, val 3229, test 3170 (total 16192).
+
+## 2026-11-22 — clarifications to the frozen pre-registration (wording only, no design change)
+- Data section says "only Kalshi has a public archive mirror". More precisely: Polymarket mirrors exist on Hugging Face,
+  but as raw on-chain trade dumps (~279 GB) without a ready per-market resolution join; too large for the milestone A
+  deadline. Deferred to milestone B.
+- H2 says "Draws where the fit fails ... are dropped". H2 has no model fit; its statistic (weighted mean of y − p) is
+  always defined, so no H2 draw is dropped. The sentence applies to H1 only.

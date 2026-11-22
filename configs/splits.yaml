@@ -1,0 +1,6 @@
+# Split by market close (resolution) date, UTC, 7d-horizon markets. Written 2026-11-22 before any outcome statistic.
+development: ["2021-07-12", "2025-09-21"]
+validation: ["2025-09-22", "2025-11-09"]
+test: ["2025-11-10", "2026-01-15"]
+recent: ["2026-01-16", "2026-11-22"]
+forward: ["2026-11-23", null]

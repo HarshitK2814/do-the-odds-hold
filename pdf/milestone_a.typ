@@ -47,12 +47,12 @@ horizon.
   caption: [Locked test set, price 7 days before close. Points: share of markets that resolved YES in 20 price
   bins, with event-clustered 95% CIs. Line: isotonic fit. Bottom: markets per bin (log scale).])
 
-#text(size: 8.6pt)[
+#block(breakable: false)[#text(size: 8.6pt)[
 #table(columns: (2.4fr, 1fr, 1fr, 0.8fr, 1.6fr, 1.8fr), stroke: 0.4pt + luma(170), inset: 3.2pt,
   align: (left, right, right, right, right, right),
-  table.header([*Test-set slice (exploratory)*], [*Markets*], [*Events*], [*Brier*], [*Slope [95% CI]*], [*Gap below 15c [95% CI]*]),
+  table.header([*Test-set slice*], [*Markets*], [*Events*], [*Brier*], [*Slope [95% CI]*], [*Gap below 15c [95% CI]*]),
   ..d.rows.flatten())
-]
+]]
 Slices other than the two pre-registered tests are exploratory: no verdicts and no multiplicity correction.
 #if d.expl_note != "" [
 

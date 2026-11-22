@@ -9,7 +9,6 @@ import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-from matplotlib.ticker import FuncFormatter
 import numpy as np
 import pandas as pd
 import polars as pl
@@ -120,10 +119,6 @@ def reliability_figure(df: pd.DataFrame, out_base: Path, n_boot: int = 1000, see
     ax.legend(frameon=False, fontsize=8, loc="upper left")
     ax.spines[["top", "right"]].set_visible(False)
     axh.bar((edges[:-1] + edges[1:]) / 2, t["n"], width=0.045, color="#cccccc")
-    axh.set_yscale("log")
-    axh.set_ylim(bottom=1)
-    axh.yaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:g}"))
-    axh.yaxis.set_minor_formatter(FuncFormatter(lambda v, _: f"{v:g}" if v in (200, 400) else ""))
     axh.set_ylabel("Markets", fontsize=8)
     axh.set_xlabel("Price 7 days before close (last trade, dollars)")
     axh.spines[["top", "right"]].set_visible(False)

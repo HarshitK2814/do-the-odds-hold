@@ -45,7 +45,7 @@ horizon.
 
 #figure(image("/results/milestone_a/fig_reliability_test_7d.png", width: 70%),
   caption: [Locked test set, price 7 days before close. Points: share of markets that resolved YES in 20 price
-  bins, with event-clustered 95% CIs. Line: isotonic fit. Bottom: markets per bin (log scale).])
+  bins, with event-clustered 95% CIs. Line: isotonic fit. Bottom: markets per bin.])
 
 #block(breakable: false)[#text(size: 8.6pt)[
 #table(columns: (2.4fr, 1fr, 1fr, 0.8fr, 1.6fr, 1.8fr), stroke: 0.4pt + luma(170), inset: 3.2pt,

@@ -32,17 +32,19 @@ def h1_sentence(h: dict) -> str:
     lo, hi = h["slope_ci95"]
     a, b = h["intercept"], h["slope"]
     alo, ahi = h["intercept_ci95"]
+    head = (f"Calibration slope {b:.2f} (95% CI {lo:.2f} to {hi:.2f}; {h['n_markets']:,} markets in "
+            f"{h['n_events']:,} events; {fmt_p(h['p'])}); intercept {a:.2f} (95% CI {alo:.2f} to {ahi:.2f}). ")
     if b > 1:
-        shape = "outcomes are more extreme than prices (the longshot pattern: cheap contracts too dear, dear ones too cheap)"
+        tail = ("A slope of 1 is perfect calibration; this slope means outcomes are more extreme than prices "
+                "(the longshot pattern: cheap contracts too dear, dear ones too cheap).")
     else:
-        shape = "prices are more extreme than outcomes (overconfident prices)"
+        tail = "A slope of 1 is perfect calibration."
         if a < 0 and b != 1:
             x = 1.0 / (1.0 + np.exp(-a / (1.0 - b)))
-            shape += (f"; the fitted curve crosses the diagonal at a price of about {x:.2f}: contracts priced above "
-                      f"it resolved YES less often than their price, those below it slightly more often")
-    return (f"Calibration slope {b:.2f} (95% CI {lo:.2f} to {hi:.2f}; {h['n_markets']:,} markets in "
-            f"{h['n_events']:,} events; {fmt_p(h['p'])}); intercept {a:.2f} (95% CI {alo:.2f} to {ahi:.2f}). "
-            f"A slope of 1 is perfect calibration; this slope means {shape}. H1: {h['verdict']}.")
+            tail += (f" The point estimates put the fitted curve below the diagonal for prices above about {x:.2f}: "
+                     f"there, YES contracts resolved less often than their price. "
+                     f"Below 15 cents there is no significant gap (H2).")
+    return f"{head}{tail} H1: {h['verdict']}."
 
 
 def h2_sentence(h: dict) -> str:
@@ -92,7 +94,7 @@ def exploratory_note(expl: pd.DataFrame) -> str:
         body = f"{abs(gap):.3f} less often than their price (95% CI {abs(hi):.3f} to {abs(lo):.3f})"
     else:
         body = f"{abs(gap):.3f} more often than their price (95% CI {abs(lo):.3f} to {abs(hi):.3f})"
-    return where + body + " — a hypothesis for the next stage, not a result."
+    return where + body + " — a hypothesis for the next stage, not a result. Chosen after seeing the table; one of about 20 uncorrected intervals; the 1-day and 7-day samples overlap."
 
 
 def reliability_figure(df: pd.DataFrame, out_base: Path, n_boot: int = 1000, seed: int = 7) -> None:
@@ -119,6 +121,7 @@ def reliability_figure(df: pd.DataFrame, out_base: Path, n_boot: int = 1000, see
     ax.spines[["top", "right"]].set_visible(False)
     axh.bar((edges[:-1] + edges[1:]) / 2, t["n"], width=0.045, color="#cccccc")
     axh.set_yscale("log")
+    axh.set_ylim(bottom=1)
     axh.yaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:g}"))
     axh.yaxis.set_minor_formatter(FuncFormatter(lambda v, _: f"{v:g}" if v in (200, 400) else ""))
     axh.set_ylabel("Markets", fontsize=8)
@@ -156,7 +159,7 @@ def build(root: Path, repo_line: str) -> Path:
     md = ["# Milestone A results (locked test, 7 days before close)", "",
           f"Pre-registration hash `{head['prereg_hash']}`. Test period {data['test_from']} to {data['test_to']}.", "",
           "## Confirmatory", "", f"- {data['h1_sentence']}", f"- {data['h2_sentence']}", "",
-          f"Brier {data['brier']} = reliability {data['rel']} − resolution {data['res']} + uncertainty {data['unc']} (10 bins).",
+          f"Brier score {data['brier']} ≈ reliability {data['rel']} − resolution {data['res']} + uncertainty {data['unc']} (10-bin decomposition; the small remainder is within-bin variation).",
           "", "## Exploratory (no verdicts, no multiplicity correction)", "",
           *([data["expl_note"], ""] if data["expl_note"] else []),
           "| Slice | Markets | Events | Brier | Slope [95% CI] | Gap <15c [95% CI] |", "|---|---|---|---|---|---|"]

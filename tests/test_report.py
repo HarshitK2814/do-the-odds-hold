@@ -28,8 +28,8 @@ def test_h1_slope_below_one_states_intercept_and_crossing():
     h = dict(H1, slope=0.871, slope_ci95=[0.78, 0.96], intercept=-0.202, intercept_ci95=[-0.32, -0.09])
     s = report.h1_sentence(h)
     assert "intercept -0.20 (95% CI -0.32 to -0.09)" in s
-    assert "crosses the diagonal at a price of about 0.17" in s
-    assert "less often than their price" in s
+    assert "above about 0.17" in s
+    assert "overconfident" not in s and "slightly more often" not in s
 
 
 def test_h2_not_supported_adds_plain_sentence():
@@ -62,5 +62,6 @@ def test_pdf_rows_7d_all_uses_headline():
 def test_exploratory_note():
     s = report.exploratory_note(pd.DataFrame([_row(horizon="1d", gap=-0.009, lo=-0.014, hi=-0.005)]))
     assert "0.009" in s and "not pre-registered" in s and "less often" in s and "0.005 to 0.014" in s
+    assert "Chosen after seeing the table" in s
     assert report.exploratory_note(pd.DataFrame([_row(horizon="1d", gap=-0.009, lo=-0.014, hi=0.005)])) == ""
     assert "more often" in report.exploratory_note(pd.DataFrame([_row(horizon="1d", gap=0.01, lo=0.005, hi=0.02)]))

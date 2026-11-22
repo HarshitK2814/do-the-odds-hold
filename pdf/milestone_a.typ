@@ -41,7 +41,7 @@ horizon.
 = Results (locked test set, 7 days before close)
 - #d.h1_sentence
 - #d.h2_sentence
-- Brier score #d.brier = reliability #d.rel − resolution #d.res + uncertainty #d.unc.
+- Brier score #d.brier ≈ reliability #d.rel − resolution #d.res + uncertainty #d.unc (10-bin decomposition; the small remainder is within-bin variation).
 
 #figure(image("/results/milestone_a/fig_reliability_test_7d.png", width: 70%),
   caption: [Locked test set, price 7 days before close. Points: share of markets that resolved YES in 20 price
@@ -53,7 +53,7 @@ horizon.
   table.header([*Test-set slice*], [*Markets*], [*Events*], [*Brier*], [*Slope [95% CI]*], [*Gap below 15c [95% CI]*]),
   ..d.rows.flatten())
 ]]
-Slices other than the two pre-registered tests are exploratory: no verdicts and no multiplicity correction.
+Slices other than the two pre-registered tests are exploratory: no verdicts and no multiplicity correction. n/a: fewer than 200 markets or 30 events (slope), or fewer than 50 contracts below 15 cents (gap).
 #if d.expl_note != "" [
 
 #d.expl_note

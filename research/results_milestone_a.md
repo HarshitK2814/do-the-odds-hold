@@ -4,14 +4,14 @@ Pre-registration hash `ca33eaade2ae`. Test period 2025-11-10 to 2026-01-15.
 
 ## Confirmatory
 
-- Calibration slope 0.87 (95% CI 0.78 to 0.96; 3,170 markets in 981 events; p = 0.004); intercept -0.20 (95% CI -0.32 to -0.09). A slope of 1 is perfect calibration; this slope means prices are more extreme than outcomes (overconfident prices); the fitted curve crosses the diagonal at a price of about 0.17: contracts priced above it resolved YES less often than their price, those below it slightly more often. H1: supported.
+- Calibration slope 0.87 (95% CI 0.78 to 0.96; 3,170 markets in 981 events; p = 0.004); intercept -0.20 (95% CI -0.32 to -0.09). A slope of 1 is perfect calibration. The point estimates put the fitted curve below the diagonal for prices above about 0.17: there, YES contracts resolved less often than their price. Below 15 cents there is no significant gap (H2). H1: supported.
 - Contracts priced below 15 cents (899 markets in 320 events): mean price 0.049, realised frequency 0.051, gap +0.002 (95% CI -0.013 to +0.020; one-sided p = 0.595). H2: not supported. No evidence that cheap contracts are overpriced.
 
-Brier 0.1601 = reliability 0.0017 − resolution 0.0759 + uncertainty 0.2345 (10 bins).
+Brier score 0.1601 ≈ reliability 0.0017 − resolution 0.0759 + uncertainty 0.2345 (10-bin decomposition; the small remainder is within-bin variation).
 
 ## Exploratory (no verdicts, no multiplicity correction)
 
-Exploratory, not pre-registered: one day before close (41,060 markets in 11,326 events), contracts priced below 15 cents resolved YES 0.009 less often than their price (95% CI 0.005 to 0.014) — a hypothesis for the next stage, not a result.
+Exploratory, not pre-registered: one day before close (41,060 markets in 11,326 events), contracts priced below 15 cents resolved YES 0.009 less often than their price (95% CI 0.005 to 0.014) — a hypothesis for the next stage, not a result. Chosen after seeing the table; one of about 20 uncorrected intervals; the 1-day and 7-day samples overlap.
 
 | Slice | Markets | Events | Brier | Slope [95% CI] | Gap <15c [95% CI] |
 |---|---|---|---|---|---|

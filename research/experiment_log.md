@@ -72,3 +72,10 @@ Code commit `2f1ca49`, run once on the locked test (PREREG_HASH `ca33eaade2ae`),
 - **H2** (p < 0.15): mean price 0.0490, frequency 0.0512, gap (freq - price) +0.0022, 95% CI [-0.0126, 0.0198], one-sided 95% upper bound 0.0164; 899 markets, 320 events; p = 0.595; verdict **not supported**. Failed draws: 0.
 - Murphy (7d test): Brier 0.1601, reliability 0.00174, resolution 0.07586, uncertainty 0.23447.
 - Costs/slippage: not applicable (calibration study, no PnL). Exploratory slices in `results/milestone_a/exploratory.csv` are labelled exploratory.
+
+## 2026-11-22 — clarifications and milestone A self-check
+- Exploratory minimum sizes (set in code before the test was read, commit 2f1ca49): slope needs ≥ 200 markets, ≥ 30 events and ≥ 2 distinct prices; gap needs ≥ 50 contracts below 15c; otherwise n/a.
+- H2's bootstrap resamples the events that contain at least one market priced below 15c (the subset is formed first, then whole events are resampled). This is the natural reading of the prereg's "among markets with p < 0.15".
+- The exploratory 1-day note was added after the results were seen (commit 3081dff); it is labelled as such in the PDF.
+- Spec self-check: snapshot frozen (MANIFEST, revision 5c622baffd0c) ✓; prereg committed (a5d8282) before results (512fd97) ✓; H1/H2 on locked test with CI, counts, p, verdict ✓; look-ahead tests pass ✓; PDF 2 pages with limitations, no names ✓; own .venv + constraints.txt ✓; not pushed ✓.
+- Open for milestone B: Polymarket access; quotes and Kalshi fees for H3; H4 forecaster; H5 weather fair value; forward GitHub Action; site; CI; robustness using scheduled expiry for early-closing markets; category rule clean-up (^SB, "other" 36%, mention markets).

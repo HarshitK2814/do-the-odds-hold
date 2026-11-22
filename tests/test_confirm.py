@@ -4,7 +4,8 @@ import numpy as np
 import polars as pl
 import pytest
 import yaml
-from qcore.splits import Splits, TestPeriodLocked, file_hash
+from qcore.splits import Splits, file_hash
+from qcore.splits import TestPeriodLocked as PeriodLocked
 
 from odds import confirm
 from odds.calib import logit
@@ -35,7 +36,7 @@ def setup(tmp_path, monkeypatch):
 
 def test_test_period_locked_without_hash(setup):
     sp, prereg = setup
-    with pytest.raises(TestPeriodLocked):
+    with pytest.raises(PeriodLocked):
         confirm.load_period(synthetic_panel(), sp, "test", prereg)
 
 

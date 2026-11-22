@@ -70,6 +70,9 @@ Slices other than the two pre-registered tests are exploratory: no verdicts and 
 - *Timing.* Horizons are measured from the actual close; markets that close early when the event happens make the
   time to close itself informative.
 - *Third-party archive.* The data are a hashed copy of Kalshi's public API, not checked trade by trade against Kalshi.
+- *Actively traded markets only.* A market enters a horizon only if it traded in the 48 hours before it (#d.n_7d
+  markets at 7 days); most short-lived Kalshi markets never reach the 7-day horizon, so results describe actively
+  traded, longer-lived markets.
 
 = Next stage
 Fee- and spread-aware test of a pre-registered fade-the-longshot rule; weather contracts priced from free NOAA

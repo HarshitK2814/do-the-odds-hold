@@ -65,3 +65,10 @@ Output of scripts/build_panel.py (counts only; no outcome statistics computed). 
   deadline. Deferred to milestone B.
 - H2 says "Draws where the fit fails ... are dropped". H2 has no model fit; its statistic (weighted mean of y − p) is
   always defined, so no H2 draw is dropped. The sentence applies to H1 only.
+
+## 2026-11-22 — milestone A confirmatory run
+Code commit `2f1ca49`, run once on the locked test (PREREG_HASH `ca33eaade2ae`), `scripts/run_milestone_a.py 5000`, 8 s, no crash, no fixes.
+- **H1**: slope 0.871, 95% CI [0.785, 0.960]; intercept -0.202, CI [-0.316, -0.090]; 3170 markets, 981 events; two-sided p = 0.0044; verdict **supported** (below the Holm-safe 0.01). Failed bootstrap draws: 0 of 5000.
+- **H2** (p < 0.15): mean price 0.0490, frequency 0.0512, gap (freq - price) +0.0022, 95% CI [-0.0126, 0.0198], one-sided 95% upper bound 0.0164; 899 markets, 320 events; p = 0.595; verdict **not supported**. Failed draws: 0.
+- Murphy (7d test): Brier 0.1601, reliability 0.00174, resolution 0.07586, uncertainty 0.23447.
+- Costs/slippage: not applicable (calibration study, no PnL). Exploratory slices in `results/milestone_a/exploratory.csv` are labelled exploratory.

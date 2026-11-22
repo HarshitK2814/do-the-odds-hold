@@ -53,3 +53,8 @@ Output of scripts/build_panel.py (counts only; no outcome statistics computed). 
   "events_7d": 5340
 }
 ```
+
+## 2026-11-22 — prereg frozen
+- PREREG_HASH: `ca33eaade2ae` (commit `a5d8282`, message "prereg: freeze")
+- Splits (close date, UTC, 7d markets): development 2021-07-12 to 2025-09-21; validation 2025-09-22 to 2025-11-09; test 2025-11-10 to 2026-01-15; recent 2026-01-16 to 2026-11-22; forward from 2026-11-23.
+- Market counts: dev 9793, val 3229, test 3170 (total 16192).

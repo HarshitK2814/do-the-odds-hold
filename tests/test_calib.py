@@ -4,28 +4,26 @@ import pytest
 
 from odds import calib
 
-RNG = np.random.default_rng(0)
 
-
-def simulate(n, a, b, rng=RNG):
+def simulate(n, a, b, rng):
     p = rng.integers(1, 100, n) / 100.0
     true = 1 / (1 + np.exp(-(a + b * calib.logit(p))))
     return p, (rng.random(n) < true).astype(float)
 
 
 def test_fit_recovers_parameters():
-    p, y = simulate(200_000, 0.2, 1.3)
+    p, y = simulate(200_000, 0.2, 1.3, np.random.default_rng(0))
     a, b = calib.calibration_fit(p, y)
     assert a == pytest.approx(0.2, abs=0.03) and b == pytest.approx(1.3, abs=0.03)
 
 
 def test_grouped_fit_equals_row_level_fit():
-    p, y = simulate(3_000, -0.1, 0.8)
+    p, y = simulate(3_000, -0.1, 0.8, np.random.default_rng(1))
     assert np.allclose(calib.calibration_fit(p, y), calib.fit_logistic(calib.logit(p), y), atol=1e-8)
 
 
 def test_calibrated_market_has_slope_one():
-    p, y = simulate(200_000, 0.0, 1.0)
+    p, y = simulate(200_000, 0.0, 1.0, np.random.default_rng(2))
     assert calib.calibration_fit(p, y)[1] == pytest.approx(1.0, abs=0.03)
 
 
@@ -56,7 +54,7 @@ def test_longshot_gap_value():
 
 
 def test_murphy_identity_exact_when_price_constant_in_bins():
-    p, y = simulate(50_000, 0.3, 1.2)
+    p, y = simulate(50_000, 0.3, 1.2, np.random.default_rng(3))
     edges = np.linspace(0, 1, 11)
     centres = (edges[:-1] + edges[1:]) / 2
     p_binned = centres[np.clip(np.searchsorted(edges, p, side="right") - 1, 0, 9)]
@@ -73,7 +71,7 @@ def test_reliability_zero_when_frequency_equals_price():
 
 
 def test_bin_freq_bootstrap_shape():
-    p, y = simulate(2_000, 0, 1)
+    p, y = simulate(2_000, 0, 1, np.random.default_rng(4))
     d = calib.bootstrap_bin_freq(p, y, np.arange(2_000) // 10, np.linspace(0, 1, 21), n_boot=50, seed=0)
     assert d.shape == (50, 20)
 
@@ -84,6 +82,30 @@ def test_p_values():
     assert calib.one_sided_p_ge(np.full(999, -0.1), 0.0) == pytest.approx(1 / 1000)
 
 
+def test_p_values_ignore_nan_draws():
+    assert calib.two_sided_p(np.r_[np.full(999, 2.0), np.nan], 1.0) == pytest.approx(2 / 1000)
+
+
 def test_holm_known_example():
     adj = calib.holm({"a": 0.01, "b": 0.04, "c": 0.03})
     assert adj == pytest.approx({"a": 0.03, "c": 0.06, "b": 0.06})
+
+
+def test_bootstrap_calibration_shapes_and_centre():
+    p, y = simulate(20_000, 0.0, 1.2, np.random.default_rng(5))
+    d = calib.bootstrap_calibration(p, y, np.arange(len(p)) // 5, n_boot=200, seed=3)
+    assert d["intercept"].shape == (200,) and d["slope"].shape == (200,)
+    assert np.all(np.isfinite(d["intercept"])) and np.all(np.isfinite(d["slope"]))
+    assert np.median(d["slope"]) == pytest.approx(calib.calibration_fit(p, y)[1], abs=0.05)
+
+
+def test_weighted_fit_with_unit_weights_equals_unweighted():
+    p, y = simulate(3_000, 0.1, 0.9, np.random.default_rng(6))
+    assert np.allclose(calib._Grouped(p, y).fit(np.ones(len(p))), calib.calibration_fit(p, y), atol=1e-10)
+
+
+def test_degenerate_fit_returns_nan():
+    p = np.full(100, 0.3)
+    y = np.r_[np.ones(50), np.zeros(50)]
+    assert all(np.isnan(v) for v in calib.calibration_fit(p, y))
+    assert all(np.isnan(v) for v in calib.fit_logistic(np.array([-1.0, -1, 1, 1]), np.array([0.0, 0, 1, 1])))

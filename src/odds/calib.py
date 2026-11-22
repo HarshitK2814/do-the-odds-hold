@@ -21,21 +21,30 @@ def logit(p) -> np.ndarray:
 
 
 def fit_logistic(x, y, w=None, iters: int = 100, tol: float = 1e-12) -> tuple[float, float]:
-    """Weighted logistic regression of y (0..1; may be a group mean) on [1, x], Newton's method from (0, 1)."""
+    """Weighted logistic regression of y (0..1; may be a group mean) on [1, x], Newton's method from (0, 1).
+
+    Returns (nan, nan) if the solve is singular, any value becomes non-finite, or it does not converge.
+    """
     x = np.asarray(x, float)
     y = np.asarray(y, float)
     w = np.ones_like(x) if w is None else np.asarray(w, float)
     X = np.column_stack([np.ones_like(x), x])
     beta = np.array([0.0, 1.0])
-    for _ in range(iters):
-        mu = 1.0 / (1.0 + np.exp(-(X @ beta)))
-        grad = X.T @ (w * (y - mu))
-        hess = (X * (w * mu * (1 - mu))[:, None]).T @ X
-        step = np.linalg.solve(hess, grad)
-        beta = beta + step
-        if np.max(np.abs(step)) < tol:
-            break
-    return float(beta[0]), float(beta[1])
+    with np.errstate(over="ignore"):
+        for _ in range(iters):
+            mu = 1.0 / (1.0 + np.exp(-(X @ beta)))
+            grad = X.T @ (w * (y - mu))
+            hess = (X * (w * mu * (1 - mu))[:, None]).T @ X
+            try:
+                step = np.linalg.solve(hess, grad)
+            except np.linalg.LinAlgError:
+                return float("nan"), float("nan")
+            beta = beta + step
+            if not (np.all(np.isfinite(step)) and np.all(np.isfinite(beta))):
+                return float("nan"), float("nan")
+            if np.max(np.abs(step)) < tol:
+                return float(beta[0]), float(beta[1])
+    return float("nan"), float("nan")
 
 
 class _Grouped:
@@ -51,6 +60,8 @@ class _Grouped:
         n = np.bincount(self.inv, weights=w, minlength=k)
         s = np.bincount(self.inv, weights=self.y if w is None else w * self.y, minlength=k)
         keep = n > 0
+        if np.count_nonzero(keep) < 2:
+            return float("nan"), float("nan")
         return fit_logistic(self.x[keep], s[keep] / n[keep], n[keep])
 
 
@@ -140,9 +151,16 @@ def bootstrap_bin_freq(p, y, clusters, edges, n_boot: int = 1000, seed: int = 0)
     return out
 
 
+def _finite(draws) -> np.ndarray:
+    d = np.asarray(draws, float).ravel()
+    return d[np.isfinite(d)]
+
+
 def two_sided_p(draws, null: float) -> float:
-    d = np.asarray(draws, float)
+    d = _finite(draws)
     m = len(d)
+    if m == 0:
+        return float("nan")
     lo = (1 + np.sum(d <= null)) / (m + 1)
     hi = (1 + np.sum(d >= null)) / (m + 1)
     return float(min(1.0, 2 * min(lo, hi)))
@@ -150,8 +168,11 @@ def two_sided_p(draws, null: float) -> float:
 
 def one_sided_p_ge(draws, null: float) -> float:
     """p-value for H0: statistic >= null (alternative: statistic < null)."""
-    d = np.asarray(draws, float)
-    return float((1 + np.sum(d >= null)) / (len(d) + 1))
+    d = _finite(draws)
+    m = len(d)
+    if m == 0:
+        return float("nan")
+    return float((1 + np.sum(d >= null)) / (m + 1))
 
 
 def holm(pvals: dict[str, float]) -> dict[str, float]:

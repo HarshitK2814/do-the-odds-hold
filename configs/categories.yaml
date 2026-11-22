@@ -1,0 +1,14 @@
+# Exploratory slicing only. First matching category wins. Patterns are regexes applied to the series code
+# (event_ticker before the first '-'), upper-cased, with a leading "KX" removed. No match -> "other".
+weather: ["^HIGH", "^LOW", "^RAIN", "^SNOW", "^TEMP", "^HURR", "^TORNADO", "^WEATHER", "^HEAT", "^CLIMATE", "^HURCAT", "^HMONTH"]
+economy: ["^CPI", "^FED", "^FOMC", "^GDP", "^PAYROLL", "^U3", "^UNEMP", "^JOBLESS", "^PCE", "^PPI", "^RATE",
+          "^ECON", "^INFL", "^RECESS", "^GAS", "^MORTGAGE", "^TARIFF", "^RETAIL", "^CPICORE", "^PROLLS", "^AAAGAS"]
+finance: ["^INX", "^NASDAQ", "^SPX", "^DOW", "^USD", "^EURUSD", "^GBPUSD", "^WTI", "^OIL", "^GOLD", "^SILVER",
+          "^TNOTE", "^TREAS", "^VIX", "^EARN", "^STOCK"]
+crypto: ["^BTC", "^ETH", "^SOL", "^XRP", "^DOGE", "^CRYPTO"]
+sports: ["^NFL", "^NBA", "^WNBA", "^MLB", "^NHL", "^NCAA", "^CFB", "^CBB", "^MLS", "^EPL", "^UCL", "^LALIGA",
+         "^SERIEA", "^BUNDES", "^LIGUE", "^UFC", "^PGA", "^GOLF", "^ATP", "^WTA", "^TENNIS", "^F1", "^NASCAR",
+         "^SB", "^SUPERBOWL", "^MARMAD", "^BOX", "^SOCCER", "^USOPEN", "^USOWOMEN", "^WWOMEN", "^WMARMAD", "^PICKLEBALL", "^MICHCOACH"]
+politics: ["^PRES", "^SENATE", "^HOUSE", "^GOV", "^TRUMP", "^BIDEN", "^ELECT", "^POWER", "^POPVOTE", "^ECV",
+           "^CABINET", "^SCOTUS", "^APPROVE", "^MAYOR", "^PARTY", "^NOMINEE", "^SECPRESS", "^VANCE", "^DJT", "^LAGO", "^538", "^APRPOTUS"]
+culture: ["^TOPSONG", "^TOPALBUM", "^TOP10BILLBOARD", "^BILLBOARD", "^MRBEAST", "^EUROVISION", "^OSCAR", "^TOPMODEL", "^LLM", "^RANKLIST", "^SPACEX"]

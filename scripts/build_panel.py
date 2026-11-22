@@ -17,7 +17,7 @@ def main() -> None:
     trade_files = sorted(RAW.glob("trades-*.parquet"))
     market_files = sorted(RAW.glob("markets-*.parquet"))
     data_start, data_end = pl.scan_parquet(trade_files).select(
-        pl.col("created_time").min(), pl.col("created_time").max()).collect().row(0)
+        pl.col("created_time").min().alias("lo"), pl.col("created_time").max().alias("hi")).collect().row(0)
     n_trades = pl.scan_parquet(trade_files).select(pl.len()).collect().item()
     markets = pl.concat([pl.read_parquet(f, columns=MARKET_COLS) for f in market_files])
     m, counts = load_markets(markets, data_end)

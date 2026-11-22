@@ -40,7 +40,7 @@ def full() -> None:
 
     runpy.run_path(str(ROOT / "scripts" / "build_panel.py"), run_name="__main__")
     run_milestone_a(ROOT)
-    print(build(ROOT, "Code and pre-registration: public repository to follow."))
+    print(build(ROOT, "Code, data manifest and pre-registration: github.com/HarshitK2814/do-the-odds-hold"))
 
 
 if __name__ == "__main__":

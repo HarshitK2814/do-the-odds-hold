@@ -131,7 +131,7 @@
     ]
   ],
   "expl_note": "Exploratory, not pre-registered: one day before close (41,060 markets in 11,326 events), contracts priced below 15 cents resolved YES 0.009 less often than their price (95% CI 0.005 to 0.014) \u2014 a hypothesis for the next stage, not a result. Chosen after seeing the table; one of about 20 uncorrected intervals; the 1-day and 7-day samples overlap.",
-  "repo_line": "Code and pre-registration: public repository to follow.",
+  "repo_line": "Code, data manifest and pre-registration: github.com/HarshitK2814/do-the-odds-hold",
   "excluded": {
     "raw_rows": "17,464,713",
     "duplicate_tickers": "0",

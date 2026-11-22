@@ -1,0 +1,109 @@
+{
+  "source": "https://huggingface.co/datasets/TrevorJS/kalshi-trades",
+  "revision": "5c622baffd0c8eeac8001ba05525803f544e4953",
+  "licence": "CC-BY-4.0",
+  "origin": "Kalshi public market-data API (trades endpoint; market metadata backfilled)",
+  "downloaded_utc": "2026-11-22T08:50:48+00:00",
+  "files": [
+    {
+      "name": "markets-0000.parquet",
+      "bytes": 136002798,
+      "sha256": "0e3378303cc191b3f4311415f33ce6a58b24c661bf119eb8dae594f2711b44ca"
+    },
+    {
+      "name": "markets-0001.parquet",
+      "bytes": 364296885,
+      "sha256": "7f40a376cf01b3e9756ecca4238b8aa3768ca630a0b66c24f74c265c9cb082a4"
+    },
+    {
+      "name": "markets-0002.parquet",
+      "bytes": 400851398,
+      "sha256": "c726568849a3b2d7ff34b422187127cdba0b09d67cd02925a947dc0cae017e0c"
+    },
+    {
+      "name": "markets-0003.parquet",
+      "bytes": 212771767,
+      "sha256": "3ff37a488b186f219a69098332078fe1f679e362b6eadc416991243227fda899"
+    },
+    {
+      "name": "trades-0000.parquet",
+      "bytes": 313703141,
+      "sha256": "77f372b113aff83b0af576bc7e46974dbb58e5b61b79a792bbad318aaa2b5605"
+    },
+    {
+      "name": "trades-0001.parquet",
+      "bytes": 288411075,
+      "sha256": "dcfcbea90d49d3b003be2d47df4f0be7fb1cd6cca0f9499b42211f03f5c61b1e"
+    },
+    {
+      "name": "trades-0002.parquet",
+      "bytes": 291402018,
+      "sha256": "a71f7dffe2199e661628052f7983e72b1bafd4b8d94263c37e15612f3f46b046"
+    },
+    {
+      "name": "trades-0003.parquet",
+      "bytes": 293928757,
+      "sha256": "ecbffd3bd294d3b99bdaf3c8b3f331899aa891664842ef9ec4c0275fa62c9ead"
+    },
+    {
+      "name": "trades-0004.parquet",
+      "bytes": 289103530,
+      "sha256": "34e485497b07084e5c94f1771b31295f380f166f9e9774db6c43226e75bdd140"
+    },
+    {
+      "name": "trades-0005.parquet",
+      "bytes": 293226393,
+      "sha256": "02d483061ee19ab3e285e38cfb9acc38ff613e3bce5a4636466acacf6a61530c"
+    },
+    {
+      "name": "trades-0006.parquet",
+      "bytes": 302618306,
+      "sha256": "daa00446f31af12706b168e57a1930aea559f93910ae66e0e1cc2609505d6eb8"
+    },
+    {
+      "name": "trades-0007.parquet",
+      "bytes": 304766665,
+      "sha256": "c556b98ff6b71ec6fd161b43f215dd19f648c38cbcff717e1db7a7152abfaa15"
+    },
+    {
+      "name": "trades-0008.parquet",
+      "bytes": 295039409,
+      "sha256": "0ef645bd0b390e276a8702b34dd5c4e7a8245e9b176ad62b016c4e182bb9b48f"
+    },
+    {
+      "name": "trades-0009.parquet",
+      "bytes": 296463576,
+      "sha256": "6c6ca0010b729f33ecdf87911f3a0dfd8147f1dac638465e3706d10772aeaec0"
+    },
+    {
+      "name": "trades-0010.parquet",
+      "bytes": 296655312,
+      "sha256": "18e2bbf391181da57cbbbd5b41c977cca44998da0e8ec97d6ffc19c7f39c0842"
+    },
+    {
+      "name": "trades-0011.parquet",
+      "bytes": 302424873,
+      "sha256": "dddb9681de432c19b5ce36c5f119ab011cb42151a1333bb6907d24b34e740f79"
+    },
+    {
+      "name": "trades-0012.parquet",
+      "bytes": 281766675,
+      "sha256": "beeed6c6201fd6560747046445aa0db288b6e8a8663bcca3f0dc55d92d59d014"
+    },
+    {
+      "name": "trades-0013.parquet",
+      "bytes": 287991626,
+      "sha256": "f5b897c21d2bcfdf08d72427f3b3e5a1a777c36a6263d517ff98791cc7abb203"
+    },
+    {
+      "name": "trades-0014.parquet",
+      "bytes": 292156987,
+      "sha256": "a3b5c9a9c9466148f683e6bd0d2ba51c69b5a3a9ab892255d606602f84d2a24e"
+    },
+    {
+      "name": "trades-0015.parquet",
+      "bytes": 141815519,
+      "sha256": "67fd93ace32139f1a1c7ddad65e30e1b4364b44d90611601ca1bdb345293ccc5"
+    }
+  ]
+}

@@ -37,13 +37,30 @@ def test_h2_not_supported_adds_plain_sentence():
     assert s.endswith("No evidence that cheap contracts are overpriced.")
 
 
+HEAD = {"h1": {"slope": 0.871, "slope_ci95": [0.785, 0.960]},
+        "h2": {"gap": 0.0022, "gap_ci95": [-0.0126, 0.0198]}}
+
+
+def _row(period="test", horizon="7d", st="all", sl="all", gap=-0.01, lo=-0.02, hi=0.0):
+    return {"period": period, "horizon": horizon, "slice_type": st, "slice": sl, "n_markets": 10, "n_events": 5,
+            "brier": 0.1, "slope": 1.1, "slope_lo": 1.0, "slope_hi": 1.2, "gap": gap, "gap_lo": lo, "gap_hi": hi}
+
+
 def test_pdf_rows_only_test_period():
-    expl = pd.DataFrame([
-        {"period": "test", "horizon": "7d", "slice_type": "all", "slice": "all", "n_markets": 10, "n_events": 5,
-         "brier": 0.1, "slope": 1.1, "slope_lo": 1.0, "slope_hi": 1.2, "gap": -0.01, "gap_lo": -0.02, "gap_hi": 0.0},
-        {"period": "development", "horizon": "7d", "slice_type": "all", "slice": "all", "n_markets": 10,
-         "n_events": 5, "brier": 0.1, "slope": 1.1, "slope_lo": 1.0, "slope_hi": 1.2, "gap": np.nan,
-         "gap_lo": np.nan, "gap_hi": np.nan},
-    ])
-    rows = report.pdf_rows(expl)
-    assert len(rows) == 1 and rows[0][0] == "All, 7 days" and rows[0][-1] == "-0.010 [-0.020, 0.000]"
+    expl = pd.DataFrame([_row(horizon="1d"), _row(period="development", horizon="1d", gap=np.nan, lo=np.nan, hi=np.nan)])
+    rows = report.pdf_rows(expl, HEAD)
+    assert len(rows) == 1 and rows[0][0] == "All, 1 day" and rows[0][-1] == "-0.010 [-0.020, 0.000]"
+
+
+def test_pdf_rows_7d_all_uses_headline():
+    rows = report.pdf_rows(pd.DataFrame([_row()]), HEAD)
+    assert rows[0][0] == "All, 7 days (pre-registered)"
+    assert rows[0][4] == "0.87 [0.79, 0.96]"
+    assert rows[0][5] == "0.002 [-0.013, 0.020]"
+
+
+def test_exploratory_note():
+    s = report.exploratory_note(pd.DataFrame([_row(horizon="1d", gap=-0.009, lo=-0.014, hi=-0.005)]))
+    assert "0.009" in s and "not pre-registered" in s and "less often" in s and "0.005 to 0.014" in s
+    assert report.exploratory_note(pd.DataFrame([_row(horizon="1d", gap=-0.009, lo=-0.014, hi=0.005)])) == ""
+    assert "more often" in report.exploratory_note(pd.DataFrame([_row(horizon="1d", gap=0.01, lo=0.005, hi=0.02)]))

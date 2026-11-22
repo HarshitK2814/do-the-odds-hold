@@ -43,9 +43,7 @@ horizon.
 - #d.h2_sentence
 - Brier score #d.brier = reliability #d.rel − resolution #d.res + uncertainty #d.unc.
 
-#pagebreak()
-
-#figure(image("/results/milestone_a/fig_reliability_test_7d.png", width: 82%),
+#figure(image("/results/milestone_a/fig_reliability_test_7d.png", width: 70%),
   caption: [Locked test set, price 7 days before close. Points: share of markets that resolved YES in 20 price
   bins, with event-clustered 95% CIs. Line: isotonic fit. Bottom: markets per bin (log scale).])
 
@@ -56,6 +54,10 @@ horizon.
   ..d.rows.flatten())
 ]
 Slices other than the two pre-registered tests are exploratory: no verdicts and no multiplicity correction.
+#if d.expl_note != "" [
+
+#d.expl_note
+]
 
 = What this does not show
 - *Calibration is not profit.* A slope below 1 suggests fading expensive YES contracts, but this is untested here: it

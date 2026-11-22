@@ -11,9 +11,11 @@ Brier 0.1601 = reliability 0.0017 − resolution 0.0759 + uncertainty 0.2345 (10
 
 ## Exploratory (no verdicts, no multiplicity correction)
 
+Exploratory, not pre-registered: one day before close (41,060 markets in 11,326 events), contracts priced below 15 cents resolved YES 0.009 less often than their price (95% CI 0.005 to 0.014) — a hypothesis for the next stage, not a result.
+
 | Slice | Markets | Events | Brier | Slope [95% CI] | Gap <15c [95% CI] |
 |---|---|---|---|---|---|
-| All, 7 days | 3,170 | 981 | 0.160 | 0.87 [0.79, 0.96] | 0.002 [-0.012, 0.022] |
+| All, 7 days (pre-registered) | 3,170 | 981 | 0.160 | 0.87 [0.78, 0.96] | 0.002 [-0.013, 0.020] |
 | All, 1 day | 41,060 | 11,326 | 0.162 | 0.93 [0.91, 0.96] | -0.009 [-0.014, -0.005] |
 | All, 30 days | 318 | 119 | 0.156 | 0.72 [0.52, 0.97] | 0.017 [-0.030, 0.083] |
 | Crypto (category), 7 days | 23 | 14 | 0.201 | n/a | n/a |

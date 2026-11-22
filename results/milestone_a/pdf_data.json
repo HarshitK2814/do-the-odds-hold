@@ -18,12 +18,12 @@
   "unc": "0.2345",
   "rows": [
     [
-      "All, 7 days",
+      "All, 7 days (pre-registered)",
       "3,170",
       "981",
       "0.160",
-      "0.87 [0.79, 0.96]",
-      "0.002 [-0.012, 0.022]"
+      "0.87 [0.78, 0.96]",
+      "0.002 [-0.013, 0.020]"
     ],
     [
       "All, 1 day",
@@ -130,6 +130,7 @@
       "-0.006 [-0.033, 0.028]"
     ]
   ],
+  "expl_note": "Exploratory, not pre-registered: one day before close (41,060 markets in 11,326 events), contracts priced below 15 cents resolved YES 0.009 less often than their price (95% CI 0.005 to 0.014) \u2014 a hypothesis for the next stage, not a result.",
   "repo_line": "Code and pre-registration: public repository to follow.",
   "excluded": {
     "raw_rows": "17,464,713",

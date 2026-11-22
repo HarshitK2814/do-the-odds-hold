@@ -9,6 +9,7 @@ import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+from matplotlib.ticker import FuncFormatter
 import numpy as np
 import pandas as pd
 import polars as pl
@@ -58,14 +59,40 @@ def _ci(v, lo, hi, fmt: str) -> str:
     return "n/a" if pd.isna(v) else f"{v:{fmt}} [{lo:{fmt}}, {hi:{fmt}}]"
 
 
-def pdf_rows(expl: pd.DataFrame) -> list[list[str]]:
+def pdf_rows(expl: pd.DataFrame, head: dict) -> list[list[str]]:
     hz = {"1d": "1 day", "7d": "7 days", "30d": "30 days"}
     rows = []
     for _, r in expl[expl["period"] == "test"].iterrows():
-        name = f"All, {hz[r['horizon']]}" if r["slice_type"] == "all" else f"{r['slice'].capitalize()} ({r['slice_type']}), 7 days"
-        rows.append([name, f"{int(r['n_markets']):,}", f"{int(r['n_events']):,}", f"{r['brier']:.3f}",
-                     _ci(r["slope"], r["slope_lo"], r["slope_hi"], ".2f"), _ci(r["gap"], r["gap_lo"], r["gap_hi"], "+.3f").replace("+", "")])
+        slope = _ci(r["slope"], r["slope_lo"], r["slope_hi"], ".2f")
+        gap = _ci(r["gap"], r["gap_lo"], r["gap_hi"], "+.3f").replace("+", "")
+        if r["slice_type"] == "all":
+            name = f"All, {hz[r['horizon']]}"
+            if r["horizon"] == "7d":
+                name += " (pre-registered)"
+                h1, h2 = head["h1"], head["h2"]
+                slope = _ci(h1["slope"], *h1["slope_ci95"], ".2f")
+                gap = _ci(h2["gap"], *h2["gap_ci95"], "+.3f").replace("+", "")
+        else:
+            name = f"{r['slice'].capitalize()} ({r['slice_type']}), 7 days"
+        rows.append([name, f"{int(r['n_markets']):,}", f"{int(r['n_events']):,}", f"{r['brier']:.3f}", slope, gap])
     return rows
+
+
+def exploratory_note(expl: pd.DataFrame) -> str:
+    m = expl[(expl["period"] == "test") & (expl["horizon"] == "1d") & (expl["slice_type"] == "all")]
+    if m.empty:
+        return ""
+    r = m.iloc[0]
+    lo, hi, gap = r["gap_lo"], r["gap_hi"], r["gap"]
+    if pd.isna(gap) or not (hi < 0 or lo > 0):
+        return ""
+    where = (f"Exploratory, not pre-registered: one day before close ({int(r['n_markets']):,} markets in "
+             f"{int(r['n_events']):,} events), contracts priced below 15 cents resolved YES ")
+    if gap < 0:
+        body = f"{abs(gap):.3f} less often than their price (95% CI {abs(hi):.3f} to {abs(lo):.3f})"
+    else:
+        body = f"{abs(gap):.3f} more often than their price (95% CI {abs(lo):.3f} to {abs(hi):.3f})"
+    return where + body + " — a hypothesis for the next stage, not a result."
 
 
 def reliability_figure(df: pd.DataFrame, out_base: Path, n_boot: int = 1000, seed: int = 7) -> None:
@@ -92,6 +119,8 @@ def reliability_figure(df: pd.DataFrame, out_base: Path, n_boot: int = 1000, see
     ax.spines[["top", "right"]].set_visible(False)
     axh.bar((edges[:-1] + edges[1:]) / 2, t["n"], width=0.045, color="#cccccc")
     axh.set_yscale("log")
+    axh.yaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:g}"))
+    axh.yaxis.set_minor_formatter(FuncFormatter(lambda v, _: f"{v:g}" if v in (200, 400) else ""))
     axh.set_ylabel("Markets", fontsize=8)
     axh.set_xlabel("Price 7 days before close (last trade, dollars)")
     axh.spines[["top", "right"]].set_visible(False)
@@ -120,7 +149,7 @@ def build(root: Path, repo_line: str) -> Path:
         "h1_sentence": h1_sentence(head["h1"]), "h2_sentence": h2_sentence(head["h2"]),
         "h1_verdict": head["h1"]["verdict"], "h2_verdict": head["h2"]["verdict"],
         "brier": f"{mu['brier']:.4f}", "rel": f"{mu['reliability']:.4f}", "res": f"{mu['resolution']:.4f}",
-        "unc": f"{mu['uncertainty']:.4f}", "rows": pdf_rows(expl), "repo_line": repo_line,
+        "unc": f"{mu['uncertainty']:.4f}", "rows": pdf_rows(expl, head), "expl_note": exploratory_note(expl), "repo_line": repo_line,
         "excluded": {k: f"{v:,}" for k, v in counts["markets"].items() if isinstance(v, int)},
     }
     (out / "pdf_data.json").write_text(json.dumps(data, indent=2) + "\n")
@@ -129,6 +158,7 @@ def build(root: Path, repo_line: str) -> Path:
           "## Confirmatory", "", f"- {data['h1_sentence']}", f"- {data['h2_sentence']}", "",
           f"Brier {data['brier']} = reliability {data['rel']} − resolution {data['res']} + uncertainty {data['unc']} (10 bins).",
           "", "## Exploratory (no verdicts, no multiplicity correction)", "",
+          *([data["expl_note"], ""] if data["expl_note"] else []),
           "| Slice | Markets | Events | Brier | Slope [95% CI] | Gap <15c [95% CI] |", "|---|---|---|---|---|---|"]
     md += ["| " + " | ".join(r) + " |" for r in data["rows"]]
     md += ["", "Figure: `results/milestone_a/fig_reliability_test_7d.png`.", ""]

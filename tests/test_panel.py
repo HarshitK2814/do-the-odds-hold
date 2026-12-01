@@ -89,3 +89,16 @@ def test_same_timestamp_tie_breaks_on_trade_id():
                       "created_time": [ts("2025-06-09T10:00:00")] * 2})
     p = panel_for(t)
     assert p.filter(pl.col("horizon") == "1d")["p"].item() == 0.70  # "z9" sorts last
+
+
+def test_cutoff_freshness_and_open_boundaries():
+    m, _ = load_markets(markets_df(), DATA_END)
+    t = pl.DataFrame({'trade_id': ['a','b','c'], 'ticker': ['A']*3, 'count': [1]*3,
+        'yes_price': [10,20,99], 'created_time': [ts('2025-06-01T12:00:00'), ts('2025-06-03T12:00:00'), ts('2025-06-03T12:00:01')]})
+    p = panel_for(t)
+    a = p.filter(pl.col('horizon') == '7d')
+    assert a['p'].item() == .20 and a['cum_contracts'].item() == 2
+    only_old = panel_for(t.head(1))
+    assert only_old.filter(pl.col('horizon') == '7d')['p'].item() == .10
+    later = t.head(1).with_columns(pl.lit(ts('2025-06-01T11:59:59')).alias('created_time'))
+    assert panel_for(later).filter(pl.col('horizon') == '7d').height == 0

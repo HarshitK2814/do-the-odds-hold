@@ -33,16 +33,13 @@ def h1_sentence(h: dict) -> str:
     alo, ahi = h["intercept_ci95"]
     head = (f"Calibration slope {b:.2f} (95% CI {lo:.2f} to {hi:.2f}; {h['n_markets']:,} markets in "
             f"{h['n_events']:,} events; {fmt_p(h['p'])}); intercept {a:.2f} (95% CI {alo:.2f} to {ahi:.2f}). ")
+    tail = "The calibrated logistic curve has intercept 0 and slope 1; slope alone is not sufficient. "
     if b > 1:
-        tail = ("A slope of 1 is perfect calibration; this slope means outcomes are more extreme than prices "
-                "(the longshot pattern: cheap contracts too dear, dear ones too cheap).")
-    else:
-        tail = "A slope of 1 is perfect calibration."
-        if a < 0 and b != 1:
-            x = 1.0 / (1.0 + np.exp(-a / (1.0 - b)))
-            tail += (f" The point estimates put the fitted curve below the diagonal for prices above about {x:.2f}: "
-                     f"there, YES contracts resolved less often than their price. "
-                     f"Below 15 cents there is no significant gap (H2).")
+        tail += "A steeper slope is consistent with a longshot pattern only in conjunction with the intercept."
+    elif a < 0 and b != 1:
+        x = 1.0 / (1.0 + np.exp(-a / (1.0 - b)))
+        tail += (f"The fitted curve crosses the diagonal at about {x:.2f}; "
+                 "this is a point estimate, not a separate test.")
     return f"{head}{tail} H1: {h['verdict']}."
 
 

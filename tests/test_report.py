@@ -28,7 +28,7 @@ def test_h1_slope_below_one_states_intercept_and_crossing():
     h = dict(H1, slope=0.871, slope_ci95=[0.78, 0.96], intercept=-0.202, intercept_ci95=[-0.32, -0.09])
     s = report.h1_sentence(h)
     assert "intercept -0.20 (95% CI -0.32 to -0.09)" in s
-    assert "above about 0.17" in s
+    assert "at about 0.17" in s
     assert "overconfident" not in s and "slightly more often" not in s
 
 
@@ -65,3 +65,9 @@ def test_exploratory_note():
     assert "Chosen after seeing the table" in s
     assert report.exploratory_note(pd.DataFrame([_row(horizon="1d", gap=-0.009, lo=-0.014, hi=0.005)])) == ""
     assert "more often" in report.exploratory_note(pd.DataFrame([_row(horizon="1d", gap=0.01, lo=0.005, hi=0.02)]))
+
+
+def test_h1_interpretation_requires_intercept_and_slope():
+    s = report.h1_sentence(dict(H1, intercept=2.0, slope=1.21))
+    assert 'intercept 0' in s and 'slope 1' in s
+    assert 'cheap contracts too dear' not in s

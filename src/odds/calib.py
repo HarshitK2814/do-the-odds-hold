@@ -1,8 +1,7 @@
 """Calibration statistics with event-clustered bootstrap. p in (0, 1) are prices, y in {0, 1} outcomes.
 
 Calibration fit: logistic regression of y on [1, logit(p)]. Slope 1 and intercept 0 = calibrated.
-Slope > 1: outcomes are more extreme than prices (cheap contracts too expensive, dear ones too cheap:
-the longshot pattern). Slope < 1: prices are more extreme than outcomes (overconfident).
+Slope changes the steepness of the fitted curve; interpretation also depends on its intercept.
 """
 from __future__ import annotations
 
